@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Timer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">Pomodoro Timer</h1>
+            <div class="dropdown"> 
+                <button class="dropbtn" onclick="toggleDropdown()">Theme Change</button>
+                <div class="dropdown-content">
+                    <a onclick="darkmode()" href="#">Dark Theme</a>
+                    <a onclick="greenmode()" href="#">Green Theme</a>
+                    <a onclick="redmode()" href="#">Red Theme</a>
+                </div>
+            </div>    
+        </div>
+        <p class="timer" id="timer">25:00</p>
+
+        <div class="button-wrapper">
+            <button class="start">Start</button>
+            <button class="stop">Stop</button>
+            <button class="reset">Reset</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
