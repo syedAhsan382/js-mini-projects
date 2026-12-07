@@ -42,12 +42,38 @@ body{
     margin-bottom: 20px;
     font-size: 2.5rem;
 }
-
 #start-screen p{
     color:#666;
     margin-bottom:30px;
     font-size: 1.1rem;
 
+}
+
+.stats-container{
+    background-color: #f8f0e5;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px auto;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border: 2px solid #eadbc8;
+}
+
+
+.stats-container p{
+    margin: 0;
+    font-size: 1rem;
+    color: #666;
+    font-weight: 600;
+}
+
+.stats-container span{
+    color: #e86a33;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-left: 5px;
 }
 
 .quiz-header{
@@ -84,8 +110,10 @@ body{
     cursor:pointer;
     text-align:left;
     transition: all 0.3s ease;
-}
 
+
+
+}
 .answer-btn:hover{
     background-color:#eadbc8;
     border-color:#dac0ae;
@@ -136,6 +164,7 @@ body{
     border-radius: 10px;
     padding:20px;
     margin-bottom:30px;
+
 }
 
 .result-info p{
@@ -171,7 +200,8 @@ button:hover{
     /* when we hit 500px and below implement the styles below*/
 
     .screen{
-        padding: 1rem;  
+        padding: 1rem;
+        
     }
     #start-screen h1{
         font-size: 2rem;
@@ -181,9 +211,26 @@ button:hover{
     }
     .answer-btn{
         padding:12px;
+
     }
     button{
         padding:12px 25px;
         font-size: 1rem;
     }
+
+    /* Mobile stats container */
+    .stats-container{
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px;
+    }
+
+    .stats-container p{
+        font-size: 0.95rem;
+    }
+
+    .stats-container span{
+        font-size: 1.1rem;
+    }
+
 }
