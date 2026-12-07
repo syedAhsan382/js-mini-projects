@@ -14,6 +14,10 @@ const resultMessage = document.getElementById("result-message");
 const restartButton = document.getElementById("restart-btn");
 const progressBar = document.getElementById("progress");
 
+// --- LOCAL STORAGE: New DOM Elements ---
+const highScoreSpan = document.getElementById("high-score");
+const totalAttemptsSpan = document.getElementById("total-attempts");
+
 const quizQuestions = [
   {
     question: "What is the capital of France?",
@@ -61,7 +65,7 @@ const quizQuestions = [
     ],
   },
   {
-    question: "Who won the FIFA world cup in 2018?",
+    question: "Who won the FIFA world cup in 2018",
     answers: [
       { text: "Brazil", correct: false },
       { text: "France", correct: true },
@@ -100,9 +104,9 @@ const quizQuestions = [
     question: "What is the most hardest substance in the world?",
     answers: [
       { text: "Titanium ", correct: false },
-      { text: "Steel ", correct: false},
+      { text: "Steel", correct: false},
+      { text: "Tungsten", correct: false },
       { text: "Diamond ", correct: true },
-      { text: "Tungsten ", correct: false },
     ],
   },
 ];
@@ -111,6 +115,14 @@ const quizQuestions = [
 let currentQuestionIndex = 0;
 let score = 0;
 let answersDisabled = false;
+
+// localStorage only stores strings, so we parse them to integers. Default to 0 if null.
+let highScore = parseInt(localStorage.getItem("quizHighScore")) || 0;
+let totalAttempts = parseInt(localStorage.getItem("quizTotalAttempts")) || 0;
+
+// Update the DOM with saved values immediately on load
+if (highScoreSpan) highScoreSpan.textContent = highScore;
+if (totalAttemptsSpan) totalAttemptsSpan.textContent = totalAttempts;
 
 totalQuestionsSpan.textContent = quizQuestions.length;
 maxScoreSpan.textContent = quizQuestions.length;
@@ -150,7 +162,7 @@ function showQuestion() {
     const button = document.createElement("button");
     button.textContent = answer.text;
     button.classList.add("answer-btn");
-
+    
     button.dataset.correct = answer.correct;
 
     button.addEventListener("click", selectAnswer);
@@ -168,7 +180,6 @@ function selectAnswer(event) {
   const selectedButton = event.target;
   const isCorrect = selectedButton.dataset.correct === "true";
 
-  
   Array.from(answersContainer.children).forEach((button) => {
     if (button.dataset.correct === "true") {
       button.classList.add("correct");
@@ -200,6 +211,20 @@ function showResults() {
 
   finalScoreSpan.textContent = score;
 
+  // --- LOCAL STORAGE: Update Attempts and High Score ---
+  totalAttempts++;
+  localStorage.setItem("quizTotalAttempts", totalAttempts);
+  if (totalAttemptsSpan) totalAttemptsSpan.textContent = totalAttempts;
+
+  let isNewHighScore = false;
+  if (score > highScore) {
+    highScore = score;
+    localStorage.setItem("quizHighScore", highScore);
+    if (highScoreSpan) highScoreSpan.textContent = highScore;
+    isNewHighScore = true;
+  }
+  // -------------------------------------------------------
+
   const percentage = (score / quizQuestions.length) * 100;
 
   if (percentage === 100) {
@@ -213,10 +238,15 @@ function showResults() {
   } else {
     resultMessage.textContent = "Keep studying! You'll get better!";
   }
+
+  // --- LOCAL STORAGE: Append high score message if applicable ---
+  if (isNewHighScore) {
+    resultMessage.textContent = "🏆 NEW HIGH SCORE! " + resultMessage.textContent;
+  }
+  // -------------------------------------------------------------
 }
 
 function restartQuiz() {
   resultScreen.classList.remove("active");
-
   startQuiz();
 }
