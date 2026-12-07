@@ -61,7 +61,7 @@ const quizQuestions = [
     ],
   },
   {
-    question: "Who won the FIFA world cup in 2018",
+    question: "Who won the FIFA world cup in 2018?",
     answers: [
       { text: "Brazil", correct: false },
       { text: "France", correct: true },
@@ -101,7 +101,7 @@ const quizQuestions = [
     answers: [
       { text: "Titanium ", correct: false },
       { text: "Steel ", correct: false},
-      { text: "Dimond ", correct: true },
+      { text: "Diamond ", correct: true },
       { text: "Tungsten ", correct: false },
     ],
   },
@@ -151,7 +151,6 @@ function showQuestion() {
     button.textContent = answer.text;
     button.classList.add("answer-btn");
 
-    // what is dataset? it's a property of the button element that allows you to store custom data
     button.dataset.correct = answer.correct;
 
     button.addEventListener("click", selectAnswer);
@@ -169,7 +168,7 @@ function selectAnswer(event) {
   const selectedButton = event.target;
   const isCorrect = selectedButton.dataset.correct === "true";
 
-  // Here Array.from() is used to convert the NodeList returned by answersContainer.children into an array, this is because the NodeList is not an array and we need to use the forEach method
+  
   Array.from(answersContainer.children).forEach((button) => {
     if (button.dataset.correct === "true") {
       button.classList.add("correct");
