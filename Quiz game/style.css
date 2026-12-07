@@ -126,12 +126,12 @@ body{
 
 /* RESULT SCREEEN */
 
-#resut-screen h1{
+#result-screen h1{
     color:#e86a33;
     margin-bottom:30px;
 }
 
-.resut-info{
+.result-info{
     background-color: #f8f0e5;
     border-radius: 10px;
     padding:20px;
